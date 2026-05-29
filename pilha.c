@@ -68,7 +68,6 @@ void list(STACK *pilha){
     NODE *elemento = pilha->topo;
 
     printf("HEAD\n");
-
     while(elemento != NULL){
 
         printf("%d\n", elemento->valor);
@@ -130,8 +129,7 @@ int main(){
                 break;
             }
             default:{
-                printf("Opcao invalida");
-
+                printf(" [error] ! Opcao invalida !");
                 break;
             }
         }
