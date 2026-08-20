@@ -51,7 +51,7 @@ void push(int valor, QUEUE *fila){
 void pop(QUEUE *fila){
 
     if(queue_vazia(fila)){
-        printf("Fila vazia\n");
+        printf("  [warning] Fila vazia\n\n");
         return;
     }
 
@@ -78,7 +78,7 @@ void pop(QUEUE *fila){
 void list(QUEUE *fila){
 
     if(queue_vazia(fila)){
-        printf("Fila vazia\n");
+        printf("  [warning] Fila vazia\n\n");
         return;
     }
 

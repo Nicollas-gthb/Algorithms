@@ -8,7 +8,7 @@ typedef struct NODE{
 
 typedef struct STACK{
     int size;
-    NODE *topo;
+    NODE *head;
 }STACK;
 
 
@@ -18,7 +18,7 @@ STACK *criarPilha(){
     STACK *pilha = (STACK *)malloc(sizeof(STACK));
 
     pilha->size = 0;
-    pilha->topo = NULL;
+    pilha->head = NULL;
 
     return pilha;
 }
@@ -30,9 +30,9 @@ void push(int valor, STACK *pilha){
     NODE *novo_elemento = (NODE *)malloc(sizeof(NODE));
 
     novo_elemento->valor = valor;
-    novo_elemento->prox = pilha->topo;
+    novo_elemento->prox = pilha->head;
 
-    pilha->topo = novo_elemento;
+    pilha->head = novo_elemento;
     pilha->size++;
 
     printf("  [push] %d empilhado. Tamanho: %d\n\n", valor, pilha->size);
@@ -45,9 +45,9 @@ void pop(STACK *pilha){
         return;
     }
 
-    NODE *elemento_removido = pilha->topo;
+    NODE *elemento_removido = pilha->head;
 
-    pilha->topo = elemento_removido->prox;
+    pilha->head = elemento_removido->prox;
 
     int valor_removido = elemento_removido->valor;
 
@@ -65,7 +65,7 @@ void list(STACK *pilha){
         return;
     }
 
-    NODE *elemento = pilha->topo;
+    NODE *elemento = pilha->head;
 
     printf("HEAD\n");
     while(elemento != NULL){
@@ -77,7 +77,7 @@ void list(STACK *pilha){
 }
 
 int stack_vazia(STACK *pilha){
-    return pilha->topo == NULL;
+    return pilha->head == NULL;
 }
 
 
